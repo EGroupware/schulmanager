@@ -148,10 +148,9 @@ class schulmanager_cal_bo extends Api\Storage
 			'end'   => $end,
 			'users' => $schulmanager_user,
 			'cfs'	=> array(),
-			'ignore_acl' => true,
 		);
 
-		$items = $calbo->search($params);
+		$items = $calbo->search($params, ignore_acl: true);
 		foreach($items as $key => $calItem){
 			$klasse = $calItem[SCHULMANAGER_CAL_KLASSE];
 			$klassengruppe = $calItem[SCHULMANAGER_CAL_KLASSENGRUPPE];
@@ -216,10 +215,9 @@ class schulmanager_cal_bo extends Api\Storage
 			'end'   => $end,
 			'users' => $schulmanager_user,
 			'cfs'	=> array(),
-			'ignore_acl' => true,
 		);
 
-		$items = $calbo->search($params);
+		$items = $calbo->search($params, ignore_acl: true);
 		$row_id = 0;
 		foreach($items as $key => $calItem){
 			if($klassenname == $calItem[SCHULMANAGER_CAL_KLASSE] && $klassengruppe == $calItem[SCHULMANAGER_CAL_KLASSENGRUPPE]){
